@@ -1,11 +1,20 @@
 package oops.oops.pillars.abstraction.abstractionComplete;
 
-public interface mom {
+interface Mom {
     void cook();
 }
-interface Dad{
+
+interface Dad {
     void cook();
 }
-class Child implements mom,Dad{
-    public void coo(){}
+
+class Child implements Mom, Dad {
+    public void cook() {
+        System.out.println("Child is cooking");
+    }
+
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.cook();
+    }
 }
