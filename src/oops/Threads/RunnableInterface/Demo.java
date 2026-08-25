@@ -1,4 +1,4 @@
-package oops.Threads.MainSingleThread;
+package oops.Threads.RunnableInterface;
 
 public class Demo {
     public static void main(String[] args) {

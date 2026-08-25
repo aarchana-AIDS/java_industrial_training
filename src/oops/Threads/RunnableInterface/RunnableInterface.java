@@ -1,4 +1,4 @@
-package oops.Threads.MainSingleThread;
+package oops.Threads.RunnableInterface;
 
 class MyTask1 implements Runnable {
     public void run(){
