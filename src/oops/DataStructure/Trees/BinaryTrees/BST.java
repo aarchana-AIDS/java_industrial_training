@@ -65,12 +65,29 @@ public class BST {
             root.left=removeRec(root.left,key);
         }else if(key>root.data){
             root.right=removeRec(root.right,key);
-        }else{
+        }else {
             //found the node to be deleted
+            //case 1 Node with 0 or 1 child
+            if(root.left==null) {
+                return root.right;
+            }else if(root.right==null){
+                return root.left;
+            }
+            //case2 Node with 2 children
+            Node successor=findSuccessor(root.right);
+            root.data=successor.data;
+            root.right=removeRec(root.right,successor.data);
         }
+        return root;
 
     }
-    void remove(int key){
+    private Node findSuccessor(Node node){
+        while(node.left!=null){
+            node=node.left;
+        }return node;
+    }
+    void remgove(int key){
+
         root=removeRec(root,key);
     }
     // DFS - Inorder Traversal
@@ -95,6 +112,7 @@ class Driver {
         bst.insert(180);
         bst.insert(30);
         bst.insert(70);
+
 
         System.out.println("Search 70: " + bst.search(70));
 
